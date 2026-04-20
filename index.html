@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Amruta Online Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --blush: #e8c4b0;
+    --rose: #c2785a;
+    --deep: #2c1810;
+    --gold: #b8963e;
+    --text: #3a2820;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--cream); color: var(--text); font-family: 'Jost', sans-serif; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(184,150,62,0.2);
+  }
+  .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; letter-spacing: 0.15em; color: var(--deep); }
+  .logo span { color: var(--rose); font-style: italic; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text); font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 300; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--rose); }
+  .nav-icons { display: flex; gap: 1.2rem; font-size: 1.1rem; cursor: pointer; }
+  .cart-btn { background: var(--deep); color: var(--cream); border: none; padding: 0.5rem 1.4rem; font-family: 'Jost', sans-serif; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; transition: background 0.3s; }
+  .cart-btn:hover { background: var(--rose); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 4rem 5rem 5rem;
+    animation: fadeUp 1s ease both;
+  }
+  .hero-tag { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 5vw, 5.5rem); font-weight: 300; line-height: 1.1; color: var(--deep); margin-bottom: 1.5rem; }
+  .hero-title em { color: var(--rose); font-style: italic; }
+  .hero-desc { font-size: 0.9rem; line-height: 1.9; color: #6a5248; max-width: 380px; margin-bottom: 2.5rem; font-weight: 300; }
+  .hero-btns { display: flex; gap: 1rem; }
+  .btn-primary { background: var(--deep); color: var(--cream); border: none; padding: 0.9rem 2.5rem; font-family: 'Jost', sans-serif; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; }
+  .btn-primary:hover { background: var(--rose); }
+  .btn-outline { background: transparent; color: var(--deep); border: 1px solid var(--deep); padding: 0.9rem 2.5rem; font-family: 'Jost', sans-serif; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; }
+  .btn-outline:hover { background: var(--deep); color: var(--cream); }
+  .hero-right {
+    background: linear-gradient(135deg, #e8c4b0 0%, #d4956e 50%, #c2785a 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    animation: fadeIn 1.2s ease both;
+  }
+  .hero-img-placeholder {
+    width: 320px; height: 480px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    color: rgba(255,255,255,0.9);
+    font-size: 1.2rem;
+    letter-spacing: 0.1em;
+  }
+  .hero-img-placeholder .big-icon { font-size: 5rem; margin-bottom: 1rem; }
+  .hero-badge {
+    position: absolute; bottom: 3rem; right: 3rem;
+    width: 100px; height: 100px; border-radius: 50%;
+    background: var(--gold);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: white;
+    font-weight: 500;
+    animation: spin 20s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* MARQUEE */
+  .marquee-wrap { background: var(--deep); padding: 0.9rem 0; overflow: hidden; }
+  .marquee-track { display: flex; gap: 3rem; animation: marquee 18s linear infinite; white-space: nowrap; }
+  .marquee-track span { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--blush); font-weight: 300; }
+  .marquee-track .dot { color: var(--gold); }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* FEATURED */
+  .section { padding: 6rem 5rem; }
+  .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 300; color: var(--deep); }
+  .section-title em { color: var(--rose); font-style: italic; }
+  .see-all { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rose); text-decoration: none; border-bottom: 1px solid var(--rose); padding-bottom: 2px; }
+
+  .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .product-card { cursor: pointer; }
+  .product-img {
+    aspect-ratio: 3/4;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    position: relative; overflow: hidden;
+    transition: transform 0.4s;
+  }
+  .product-card:hover .product-img { transform: scale(1.02); }
+  .product-card:nth-child(1) .product-img { background: linear-gradient(145deg, #f0d5c5, #e0a882); }
+  .product-card:nth-child(2) .product-img { background: linear-gradient(145deg, #d5e0d0, #9db89a); }
+  .product-card:nth-child(3) .product-img { background: linear-gradient(145deg, #d5cce0, #9b8fba); }
+  .product-card:nth-child(4) .product-img { background: linear-gradient(145deg, #e0d5c5, #b8a882); }
+  .product-overlay {
+    position: absolute; inset: 0; background: rgba(44,24,16,0.7);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .product-card:hover .product-overlay { opacity: 1; }
+  .overlay-btn { background: var(--cream); color: var(--deep); border: none; padding: 0.6rem 1.5rem; font-family: 'Jost', sans-serif; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; }
+  .product-tag { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+  .product-name { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 400; color: var(--deep); margin-bottom: 0.4rem; }
+  .product-price { font-size: 0.85rem; color: var(--rose); font-weight: 500; }
+  .product-price s { color: #aaa; font-weight: 300; margin-right: 0.4rem; }
+
+  /* BANNER */
+  .banner {
+    margin: 0 5rem 6rem;
+    background: linear-gradient(135deg, var(--deep) 0%, #4a2818 100%);
+    padding: 5rem 6rem;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem;
+  }
+  .banner-text h2 { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: var(--cream); line-height: 1.2; margin-bottom: 1rem; }
+  .banner-text h2 em { color: var(--blush); font-style: italic; }
+  .banner-text p { color: rgba(245,240,232,0.7); font-size: 0.85rem; line-height: 1.9; font-weight: 300; margin-bottom: 2rem; }
+  .banner-stats { display: flex; gap: 3rem; }
+  .stat .num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--gold); }
+  .stat .label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(245,240,232,0.5); }
+
+  /* CATEGORIES */
+  .cats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .cat-card {
+    height: 280px; display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 2rem; cursor: pointer; position: relative; overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .cat-card:hover { transform: translateY(-4px); }
+  .cat-card:nth-child(1) { background: linear-gradient(to top, rgba(44,24,16,0.8), transparent), linear-gradient(135deg, #e8b4a0, #c2785a); }
+  .cat-card:nth-child(2) { background: linear-gradient(to top, rgba(44,24,16,0.8), transparent), linear-gradient(135deg, #b0c4e8, #5a78c2); }
+  .cat-card:nth-child(3) { background: linear-gradient(to top, rgba(44,24,16,0.8), transparent), linear-gradient(135deg, #b4e8b4, #5ac278); }
+  .cat-icon { font-size: 3rem; margin-bottom: 0.8rem; }
+  .cat-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; color: white; letter-spacing: 0.05em; }
+  .cat-count { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.65); }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep); color: var(--cream);
+    padding: 4rem 5rem 2rem;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+  }
+  .footer-brand .logo { color: var(--cream); font-size: 2rem; display: block; margin-bottom: 1rem; }
+  .footer-brand p { font-size: 0.82rem; line-height: 1.9; color: rgba(245,240,232,0.55); font-weight: 300; max-width: 280px; }
+  .footer-col h4 { font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col a { text-decoration: none; color: rgba(245,240,232,0.55); font-size: 0.82rem; font-weight: 300; transition: color 0.3s; }
+  .footer-col a:hover { color: var(--blush); }
+  .footer-bottom { border-top: 1px solid rgba(245,240,232,0.1); margin: 2rem 5rem 0; padding: 1.5rem 0; display: flex; justify-content: space-between; }
+  .footer-bottom p { font-size: 0.72rem; color: rgba(245,240,232,0.3); letter-spacing: 0.1em; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Amruta <span>Shop</span></div>
+  <ul class="nav-links">
+    <li><a href="#">New Arrivals</a></li>
+    <li><a href="#">Women</a></li>
+    <li><a href="#">Men</a></li>
+    <li><a href="#">Accessories</a></li>
+    <li><a href="#">Sale</a></li>
+  </ul>
+  <div style="display:flex;gap:1rem;align-items:center;">
+    <span style="cursor:pointer;font-size:1.1rem;">🔍</span>
+    <span style="cursor:pointer;font-size:1.1rem;">♡</span>
+    <button class="cart-btn">Cart (0)</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">✦ New Collection 2026 ✦</div>
+    <h1 class="hero-title">Elegance<br/>Redefined<br/><em>for You</em></h1>
+    <p class="hero-desc">Discover handpicked fashion that speaks your story. From timeless classics to bold contemporary pieces — find your perfect look at Amruta Online Shop.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">Shop Now</button>
+      <button class="btn-outline">Explore Collections</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-placeholder">
+      <div class="big-icon">👗</div>
+      <div>New Collection</div>
+    </div>
+    <div class="hero-badge">
+      <span>★</span>
+      <span style="font-size:0.6rem;">New</span>
+      <span style="font-size:0.6rem;">Season</span>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Free Shipping Over ₹999</span><span class="dot">✦</span>
+    <span>New Arrivals Every Week</span><span class="dot">✦</span>
+    <span>Easy Returns & Exchanges</span><span class="dot">✦</span>
+    <span>Exclusive Member Discounts</span><span class="dot">✦</span>
+    <span>Sustainable Fashion</span><span class="dot">✦</span>
+    <span>Free Shipping Over ₹999</span><span class="dot">✦</span>
+    <span>New Arrivals Every Week</span><span class="dot">✦</span>
+    <span>Easy Returns & Exchanges</span><span class="dot">✦</span>
+    <span>Exclusive Member Discounts</span><span class="dot">✦</span>
+    <span>Sustainable Fashion</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">Featured <em>Picks</em></h2>
+    <a href="#" class="see-all">View All →</a>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img">
+        👗
+        <div class="product-overlay">
+          <button class="overlay-btn">Add to Cart</button>
+          <button class="overlay-btn">Quick View</button>
+        </div>
+      </div>
+      <div class="product-tag">Women's</div>
+      <div class="product-name">Floral Silk Saree</div>
+      <div class="product-price"><s>₹4,999</s> ₹3,499</div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        👔
+        <div class="product-overlay">
+          <button class="overlay-btn">Add to Cart</button>
+          <button class="overlay-btn">Quick View</button>
+        </div>
+      </div>
+      <div class="product-tag">Men's</div>
+      <div class="product-name">Linen Kurta Set</div>
+      <div class="product-price">₹2,199</div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        👜
+        <div class="product-overlay">
+          <button class="overlay-btn">Add to Cart</button>
+          <button class="overlay-btn">Quick View</button>
+        </div>
+      </div>
+      <div class="product-tag">Accessories</div>
+      <div class="product-name">Embroidered Potli Bag</div>
+      <div class="product-price"><s>₹1,599</s> ₹999</div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        👒
+        <div class="product-overlay">
+          <button class="overlay-btn">Add to Cart</button>
+          <button class="overlay-btn">Quick View</button>
+        </div>
+      </div>
+      <div class="product-tag">New Arrival</div>
+      <div class="product-name">Ethnic Palazzo Set</div>
+      <div class="product-price">₹2,799</div>
+    </div>
+  </div>
+</section>
+
+<div class="banner">
+  <div class="banner-text">
+    <h2>Summer Sale is <em>Live!</em></h2>
+    <p>Up to 50% off on selected styles. Limited time offer — refresh your wardrobe this season with our curated picks at unbeatable prices.</p>
+    <button class="btn-primary" style="background:var(--gold);border:none;">Shop the Sale</button>
+  </div>
+  <div class="banner-stats">
+    <div class="stat"><div class="num">500+</div><div class="label">Styles on Sale</div></div>
+    <div class="stat"><div class="num">50%</div><div class="label">Max Discount</div></div>
+    <div class="stat"><div class="num">2 Days</div><div class="label">Left to Shop</div></div>
+  </div>
+</div>
+
+<section class="section" style="padding-top:0;">
+  <div class="section-header">
+    <h2 class="section-title">Shop by <em>Category</em></h2>
+    <a href="#" class="see-all">Browse All →</a>
+  </div>
+  <div class="cats-grid">
+    <div class="cat-card">
+      <div class="cat-icon">👗</div>
+      <div class="cat-name">Women's Fashion</div>
+      <div class="cat-count">248 Products</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">👔</div>
+      <div class="cat-name">Men's Wear</div>
+      <div class="cat-count">186 Products</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">💍</div>
+      <div class="cat-name">Accessories</div>
+      <div class="cat-count">134 Products</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <span class="logo">Amruta <span style="color:var(--blush);font-style:italic;">Shop</span></span>
+    <p>Bringing you curated fashion with love. Amruta Online Shop is your destination for stylish, affordable, and sustainable clothing for every occasion.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Shop</h4>
+    <ul>
+      <li><a href="#">New Arrivals</a></li>
+      <li><a href="#">Women</a></li>
+      <li><a href="#">Men</a></li>
+      <li><a href="#">Accessories</a></li>
+      <li><a href="#">Sale</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Help</h4>
+    <ul>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Shipping Policy</a></li>
+      <li><a href="#">Returns</a></li>
+      <li><a href="#">Size Guide</a></li>
+      <li><a href="#">Contact Us</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Follow Us</h4>
+    <ul>
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">Facebook</a></li>
+      <li><a href="#">Pinterest</a></li>
+      <li><a href="#">YouTube</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2026 Amruta Online Shop. All Rights Reserved.</p>
+  <p>Made with ♥ in India</p>
+</div>
+
+</body>
+</html>
+
